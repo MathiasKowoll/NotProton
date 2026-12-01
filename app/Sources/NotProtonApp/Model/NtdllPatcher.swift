@@ -320,7 +320,7 @@ enum NtdllPatcher {
             NtdllPatch(
                 arch: .aarch64Windows,
                 payloadResource: "detour64-fex-41073",
-                payloadSHA256: "5a2ffe4c56637c023f2dbd231120aa54b6b0bf55f2f2c1739e4d1522db5b7290",
+                payloadSHA256: "af2cff1adb36dfd01ccc7ea00e0c7468f397e1be72ec7d8da50abb07e077d799",
                 caveRVA: 0xf3185,
                 payloadRVA: 0xf3190,
                 hooks: [
@@ -402,7 +402,7 @@ enum NtdllPatcher {
             NtdllPatch(
                 arch: .aarch64Windows,
                 payloadResource: "detour64-fex-41303",
-                payloadSHA256: "84bd1e152f22458c992fc520246b804eb6ad07a8ba005ffe327719835ebe442d",
+                payloadSHA256: "b4187be2bab55b5f54f8278b58fd171d9135ab71eb431ccd7b5a732e4c999409",
                 caveRVA: 0x101db5,
                 payloadRVA: 0x101dc0,
                 hooks: [

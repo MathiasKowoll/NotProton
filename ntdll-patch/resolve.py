@@ -145,7 +145,7 @@ PINNED = {
          'guest': {'LdrLoadDll': 0xa0aa0, 'LdrGetDllHandle': 0xa0aa0,
                    'NtProtectVirtualMemory': 0xece9c,
                    'NtQueryVirtualMemory': 0xeee54},
-         'payload': '5a2ffe4c56637c023f2dbd231120aa54b6b0bf55f2f2c1739e4d1522db5b7290',
+         'payload': 'af2cff1adb36dfd01ccc7ea00e0c7468f397e1be72ec7d8da50abb07e077d799',
          'exports': {'LdrGetDllHandle': 0x180043818, 'LdrLoadDll': 0x180041344,
                      'NtProtectVirtualMemory': 0x180066f60, 'NtOpenFile': 0x180066bc0,
                      'NtReadFile': 0x180066620, 'NtClose': 0x180066740}},
@@ -179,7 +179,7 @@ PINNED = {
          'guest': {'LdrLoadDll': 0xa0338, 'LdrGetDllHandle': 0xa0338,
                    'NtProtectVirtualMemory': 0xed964,
                    'NtQueryVirtualMemory': 0xef94c},
-         'payload': '84bd1e152f22458c992fc520246b804eb6ad07a8ba005ffe327719835ebe442d',
+         'payload': 'b4187be2bab55b5f54f8278b58fd171d9135ab71eb431ccd7b5a732e4c999409',
          'exports': {'LdrGetDllHandle': 0x1800438a0, 'LdrLoadDll': 0x1800413cc,
                      'NtProtectVirtualMemory': 0x180067130, 'NtOpenFile': 0x180066d90,
                      'NtReadFile': 0x1800667f0, 'NtClose': 0x180066910}},
@@ -844,7 +844,11 @@ def shell_vars(path):
     for n, va in r['exports'].items():
         out['NP_' + re.sub(r'(?<!^)(?=[A-Z])', '_', n).upper()] = f"{va:#x}"
     for n, rva in (r.get('guest') or {}).items():
-        out['NP_' + re.sub(r'(?<!^)(?=[A-Z])', '_', n).upper()] = f"{r['imageBase'] + rva:#x}"
+        name = re.sub(r'(?<!^)(?=[A-Z])', '_', n).upper()
+        # The guest address takes the name, the native export stays as NP_NATIVE_<NAME>
+        if 'NP_' + name in out:
+            out['NP_NATIVE_' + name] = out['NP_' + name]
+        out['NP_' + name] = f"{r['imageBase'] + rva:#x}"
     return out
 
 

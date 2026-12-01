@@ -269,7 +269,7 @@ enum SupportedRunners {
             patchedNtdll: [
                 .x86_64Windows: "2b47ed8c19d1d15d0f82519d39d64bf34113b285c4ada325bb64c5e587326d33",
                 .i386Windows: "723ed49d1b35767cb742185cc613cb4c0c84343e34ee460010198729c127a572",
-                .aarch64Windows: "35968dd81d58ece666f03bcdcf6ca2643e13ef7e1490ba33c661ab9b52f14020",
+                .aarch64Windows: "6147840fd0bc6e740900e35cc27443c04acfaed01e97f91560384b1942222b3d",
             ],
             tools: [
                 CompatTool(name: "notproton-fex-41073", flavor: .fex, display: "CrossOver 2026 10 15-ARM64 - FEX"),
@@ -306,7 +306,7 @@ enum SupportedRunners {
             patchedNtdll: [
                 .x86_64Windows: "503c4a6f71822b212bcfaaf210ba76e838998fa2c61957a64e5c0da3f9b3a6e9",
                 .i386Windows: "f5ed5a1cc75ef5b6e6c82664f9a9a2dd59670c31e368a240a918e87daaa28aec",
-                .aarch64Windows: "c000c190de8495cb8466fbfb90ee006872d044e34bb796df638a40ca8347ede2",
+                .aarch64Windows: "2c10d71ea74f5a93780aa7efa5999fc1d78542644952e42ef75a88e19d9e88ab",
             ],
             tools: [
                 CompatTool(name: "notproton-fex-41303", flavor: .fex, display: "CrossOver 2026 11 11-ARM64 - FEX"),

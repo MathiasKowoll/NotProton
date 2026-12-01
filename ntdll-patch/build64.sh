@@ -38,7 +38,8 @@ OBJCOPY=/opt/homebrew/opt/llvm/bin/llvm-objcopy
   "--defsym=LDR_GETDLLHANDLE=$NP_LDR_GET_DLL_HANDLE" \
   "--defsym=LDR_LOADDLL=$NP_LDR_LOAD_DLL" \
   "--defsym=NT_PROTECT=$NP_NT_PROTECT_VIRTUAL_MEMORY" \
-  "--defsym=NT_QUERY=$NP_NT_QUERY_VIRTUAL_MEMORY"
+  "--defsym=NT_QUERY=$NP_NT_QUERY_VIRTUAL_MEMORY" \
+  "--defsym=NT_QUERY_NATIVE=$NP_NATIVE_NT_QUERY_VIRTUAL_MEMORY"
 "$OBJCOPY" -O binary -j .cave detour64_linked.elf "$out"
 
 got="$(shasum -a 256 "$out" | cut -d' ' -f1)"

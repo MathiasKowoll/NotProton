@@ -7,7 +7,7 @@
     .set S_NZCV, 0x98
     .set S_X30,  0xa0
     .set S_CTX,  0xb0
-    .set FRAME,  0xd0
+    .set FRAME,  0xe0
 
 // This was unpleasant
 shim_entry64:
@@ -25,7 +25,7 @@ shim_entry64:
     stp     x18, x1, [sp, #S_X18]
     str     x30, [sp, #S_X30]
 
-    /* ctx table {get_dll_handle, load_dll, protect, query} */
+    /* ctx table {get_dll_handle, load_dll, protect, query, query_native} */
     adrp    x8, LDR_GETDLLHANDLE
     add     x8, x8, :lo12:LDR_GETDLLHANDLE
     adrp    x9, LDR_LOADDLL
@@ -36,6 +36,9 @@ shim_entry64:
     adrp    x9, NT_QUERY
     add     x9, x9, :lo12:NT_QUERY
     stp     x8, x9, [sp, #(S_CTX + 16)]
+    adrp    x8, NT_QUERY_NATIVE
+    add     x8, x8, :lo12:NT_QUERY_NATIVE
+    str     x8, [sp, #(S_CTX + 32)]
 
     add     x0, sp, #S_CTX
     ldr     x1, [sp, #0x00]

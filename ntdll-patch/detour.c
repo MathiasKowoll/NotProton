@@ -17,6 +17,7 @@ struct ctx
     nt_protect_t       protect;
 #ifdef NP_PLUGINS
     nt_query_t         query;
+    nt_query_t         query_native;
 #endif
 };
 
@@ -203,7 +204,9 @@ static int env_has(const u16 *env, const char *want)
 
 static const u16 npload_path[] = u"\\??\\C:\\Program Files (x86)\\Steam\\npload.so";
 
-static void load_plugins(struct ctx *c)
+// A service gets its Windows environment from the registry, so winedevice.exe never has the
+// variable there. npload.so reads the real environment and does nothing without it.
+static void load_plugins(nt_query_t query, int ask_env)
 {
     u8 *teb, *peb, *params;
     struct us u;
@@ -212,13 +215,13 @@ static void load_plugins(struct ctx *c)
     __asm__ volatile ("mov %0, x18" : "=r"(teb));
     peb = *(u8 **)(teb + 0x60);
     params = peb ? *(u8 **)(peb + 0x20) : 0;
-    if (!params || !env_has(*(const u16 **)(params + 0x80), "NOTPROTON_PLUGIN_LIBS="))
+    if (ask_env && (!params || !env_has(*(const u16 **)(params + 0x80), "NOTPROTON_PLUGIN_LIBS=")))
         return;
     u.len = sizeof(npload_path) - 2;
     u.max = sizeof(npload_path);
     u.pad = 0;
     u.buf = (void *)npload_path;
-    c->query((void *)~0ull, &u, MEMORY_WINE_LOAD_UNIX_LIB_BY_NAME, res, sizeof(res), 0);
+    query((void *)~0ull, &u, MEMORY_WINE_LOAD_UNIX_LIB_BY_NAME, res, sizeof(res), 0);
 }
 #endif
 
@@ -232,9 +235,13 @@ void detour_build_module(struct ctx *c, void *wm, void *load_path)
     u8 *sc64, *lsteam;
 
 #ifdef NP_PLUGINS
-    if (wm && site == GUEST_SITE && wm_is_kernel32(wm))
+    // arm64 programs (winedevice.exe has the drivers) come through the native site
+    if (wm && wm_is_kernel32(wm))
     {
-        load_plugins(c);
+        if (site == GUEST_SITE)
+            load_plugins(c->query, 1);
+        else
+            load_plugins(c->query_native, 0);
         return;
     }
 #endif
